@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027년 나의 타로 운세 | 한국건강관리협회 부산서부지부</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- 상단 헤더 -->
+    <header class="app-header">
+      <div class="brand-badge">한국건강관리협회 부산서부지부</div>
+      <h1>2027년 나의 타로 운세</h1>
+      <p class="subtitle">마음을 가다듬고 오늘 나에게 필요한 3장의 카드를 뽑아보세요</p>
+    </header>
+
+    <!-- 1단계: 주제 선택 화면 -->
+    <section id="step-topic" class="step-section active">
+      <div class="section-title-box">
+        <h2>어떤 주제가 궁금하신가요?</h2>
+        <p>주제별로 하루에 한 번씩 결과를 확인하고 보관할 수 있습니다.</p>
+      </div>
+
+      <div class="topic-grid">
+        <button type="button" class="topic-card" data-topic="year2027">
+          <span class="topic-icon">✨</span>
+          <div class="topic-info">
+            <h3>2027년 연간 타로</h3>
+            <p>올해의 핵심 흐름 · 기회와 변화 · 조언</p>
+          </div>
+          <span class="topic-status" id="status-year2027">뽑기 가능</span>
+        </button>
+
+        <button type="button" class="topic-card" data-topic="love">
+          <span class="topic-icon">💌</span>
+          <div class="topic-info">
+            <h3>연애운 타로</h3>
+            <p>현재 연애 상황 · 관계 변화 · 앞으로의 방향</p>
+          </div>
+          <span class="topic-status" id="status-love">뽑기 가능</span>
+        </button>
+
+        <button type="button" class="topic-card" data-topic="money">
+          <span class="topic-icon">💰</span>
+          <div class="topic-info">
+            <h3>금전운 타로</h3>
+            <p>현재 재정 흐름 · 금전적 기회 · 지출 조언</p>
+          </div>
+          <span class="topic-status" id="status-money">뽑기 가능</span>
+        </button>
+
+        <button type="button" class="topic-card" data-topic="career">
+          <span class="topic-icon">💼</span>
+          <div class="topic-info">
+            <h3>직장 · 취업운 타로</h3>
+            <p>현재 상황 · 기회와 장애물 · 향후 방향</p>
+          </div>
+          <span class="topic-status" id="status-career">뽑기 가능</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2단계: 가로 스와이프 카드 선택 화면 -->
+    <section id="step-draw" class="step-section">
+      <div class="draw-header">
+        <button type="button" id="btn-back-topic" class="btn-ghost">← 주제 다시 선택</button>
+        <h2 id="draw-topic-title">2027년 연간 타로</h2>
+        <p id="draw-guide-text">좌우로 카드를 밀어보며 끌리는 카드 <strong>3장</strong>을 선택하세요.</p>
+      </div>
+
+      <!-- 선택된 3장 슬롯 -->
+      <div class="selected-slots">
+        <div class="slot-box" id="slot-0">
+          <span class="slot-num">1</span>
+          <span class="slot-label" id="slot-label-0">첫 번째 카드</span>
+        </div>
+        <div class="slot-box" id="slot-1">
+          <span class="slot-num">2</span>
+          <span class="slot-label" id="slot-label-1">두 번째 카드</span>
+        </div>
+        <div class="slot-box" id="slot-2">
+          <span class="slot-num">3</span>
+          <span class="slot-label" id="slot-label-2">세 번째 카드</span>
+        </div>
+      </div>
+
+      <!-- 가로 스와이프 카드 덱 영역 -->
+      <div class="deck-swipe-wrapper">
+        <div id="card-deck-track" class="card-deck-track">
+          <!-- JS로 78장 뒷면 카드 동적 생성 -->
+        </div>
+      </div>
+      <p class="swipe-hint">← 손가락이나 마우스로 좌우로 밀어서 카드를 살펴보세요 →</p>
+
+      <div class="draw-actions">
+        <button type="button" id="btn-shuffle" class="btn-secondary">🔀 카드 다시 섞기</button>
+        <button type="button" id="btn-reveal" class="btn-primary" disabled>선택한 3장 결과 보기 (0/3)</button>
+      </div>
+    </section>
+
+    <!-- 3단계: 결과 화면 -->
+    <section id="step-result" class="step-section">
+      <div class="result-top-bar">
+        <button type="button" id="btn-result-home" class="btn-ghost">← 다른 주제 보기</button>
+        <span class="today-badge" id="result-date-badge">오늘의 리딩 보관됨</span>
+      </div>
+
+      <div class="result-header">
+        <span class="result-topic-tag" id="result-topic-tag">2027년 연간 타로</span>
+        <h2 id="result-headline">당신의 흐름을 비추는 세 장의 메시지</h2>
+      </div>
+
+      <!-- 뽑힌 3장 카드 비주얼 -->
+      <div class="result-cards-row" id="result-cards-row">
+        <!-- JS로 3장 카드 렌더링 -->
+      </div>
+
+      <!-- 종합 해석 박스 -->
+      <article class="reading-card synthesis-box">
+        <h3>🔮 3장 카드 종합 해석</h3>
+        <p id="result-synthesis-text"></p>
+      </article>
+
+      <!-- 카드별 개별 해석 -->
+      <div id="result-individual-list" class="individual-list">
+        <!-- JS로 3개 위치별 상세 풀이 렌더링 -->
+      </div>
+
+      <!-- 긍정 / 주의 / 최종 조언 요약 -->
+      <div class="summary-grid">
+        <article class="reading-card positive-box">
+          <h3>✨ 긍정적으로 작용할 요소</h3>
+          <ul id="result-positive-list"></ul>
+        </article>
+        <article class="reading-card caution-box">
+          <h3>🧭 함께 챙기면 좋은 주의점</h3>
+          <ul id="result-caution-list"></ul>
+        </article>
+      </div>
+
+      <article class="reading-card advice-box">
+        <h3>🌿 오늘의 최종 조언</h3>
+        <p id="result-final-advice"></p>
+      </article>
+
+      <!-- 공유 및 건강검진 예약 연동 버튼 -->
+      <div class="cta-group">
+        <button type="button" id="btn-save-png" class="btn-share">📸 결과 이미지 저장 · 공유하기</button>
+        <a id="btn-booking-link" href="https://www.kahp.or.kr/" target="_blank" rel="noopener noreferrer" class="btn-booking">
+          🏥 한국건강관리협회 부산서부지부 건강검진 예약하기
+        </a>
+      </div>
+
+      <p class="cheer-banner">
+        "2027년 새해, 마음의 여유와 함께 정기 건강검진으로 몸의 건강도 챙기세요."
+      </p>
+    </section>
+
+    <!-- 하단 면책 고지 -->
+    <footer class="app-footer">
+      <p>한국건강관리협회 부산서부지부 | 1909 웨이트-스미스 클래식 퍼블릭 도메인 타로 기반</p>
+      <p class="disclaimer">
+        ※ 본 타로 운세는 자기 성찰과 즐거움을 위한 참고용 콘텐츠이며, 건강·의학적 진단이나 법률·재무적 조언을 대체하지 않습니다.
+      </p>
+    </footer>
+  </div>
+
+  <!-- 결과 이미지(PNG) 생성용 숨김 캔버스 -->
+  <canvas id="share-canvas" width="1080" height="1680" style="display:none;"></canvas>
+
+  <script src="js/tarot-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
