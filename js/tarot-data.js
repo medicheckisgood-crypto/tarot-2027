@@ -113,7 +113,7 @@ const RAW_TAROT_78 = [
 // 애플리케이션에서 바로 쓸 수 있는 표준 78장 객체 맵 변환
 const TAROT_CARDS = RAW_TAROT_78.map(item => ({
   id: item[0],
-  img: `images/${item[0]}.jpg`,
+  img: `/${item[0]}.jpg`,
   nameKo: item[1],
   nameEn: item[2],
   suit: item[3],
